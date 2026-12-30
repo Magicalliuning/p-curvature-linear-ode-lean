@@ -1,0 +1,38 @@
+/-
+Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
+-/
+import compatibility.KleinSeries
+import PCurvatureLinearODE.KleinTetra
+import PCurvatureLinearODE.EulerProof
+import PCurvatureLinearODE.ChallengeAudit
+
+namespace D02Audit.Unconditional
+open Polynomial D02Klein D02Euler _root_.D02Audit.PCurvatureLinearODE
+open scoped PowerSeries
+
+/-- Exponent differences 1/2, 1/3, 1/3. This statement is separate
+from the archived name whose literal parameters have differences
+1/2, 1/6, 1/2. -/
+theorem schwarz_tetrahedral_233 :
+    ∀ (L : Type) [Field L] [CharZero L] (s : L) (y : L⟦X⟧),
+      ∑ i ∈ Finset.range 3,
+        (Polynomial.taylor s ((hypergeomCoeff 12 (-1) 3 6 i).map (Int.castRingHom L)) : L[X]) *
+          PowerSeries.derivative^[i] y = 0 →
+      IsAlgebraic L[X] y := by
+  intro L _ _ s y he
+  have ex : E s X = PowerSeries.X + PowerSeries.C s := by
+    change ((taylor s (X.map (Int.castRingHom L)) : L[X]) : L⟦X⟧) = _
+    simp
+  have ee (d : ℤ) : E s (C d) = (d : L⟦X⟧) := by rw [E_int,map_intCast]
+  change ∑ i ∈ Finset.range 3, E s (hypergeomCoeff 12 (-1) 3 6 i) *
+    PowerSeries.derivative^[i] y = 0 at he
+  simp only [Finset.sum_range_succ,Finset.range_zero,Finset.sum_empty,zero_add,hypergeomCoeff,
+    Function.iterate_succ_apply,Function.iterate_zero_apply,map_mul,map_sub,map_one,ee,ex] at he
+  push_cast at he
+  apply tetra.series s y
+  dsimp only [tetra]
+  push_cast
+  linear_combination 2 * he
+
+end D02Audit.Unconditional
+#print axioms D02Audit.Unconditional.schwarz_tetrahedral_233

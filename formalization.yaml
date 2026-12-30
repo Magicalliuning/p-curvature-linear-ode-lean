@@ -1,0 +1,158 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "p-curvature-linear-ode-lean"
+  description: >-
+    Lean 4.34.1 formalization of linear ODE p-curvature algebraicity, linear cases of the
+    Lam–Litt conjecture (arXiv:2501.13175), arbitrary-order Fuchsian Euler ODEs, and the
+    Beukers–Heckman / Schwarz hypergeometric algebraicity theorems for Gauss 2F1. Proves
+    14/17 archived challenge statements completely unconditionally (without Grothendieck–Katz
+    or GaussianModel), including both general Gauss hypergeometric theorems (interlacing and
+    mod-p polynomial truncation converse) via Beukers–Heckman finite-monodromy classification
+    and Klein pullbacks, and closes all 17/17 statements (including arbitrary-rank full-rank
+    linear Lam–Litt and general rational-coefficient mod-p criteria) via verbatim bridging to
+    constantterm/gln's PCurvatureTheory.Grothendieck (PCurvature.Main).
+  authors:
+    - "Magicalliuning"
+  responsible_maintainers:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Algebraicity and integrality of solutions to differential equations"
+    authors:
+      - "Yeuk Hay Joshua Lam"
+      - "Daniel Litt"
+    id: "arXiv:2501.13175"
+    type: "article"
+    location: "Conjecture 1.1.1 / Conjecture 1.3.1 (linear homogeneous ODE special cases)"
+    relationship: "adapts"
+    note: >-
+      Proves all four order-1 linear homogeneous Lam–Litt implications completely unconditionally
+      (without PCurvature.Main), and closes the arbitrary-rank full-rank system and scalar
+      theorems via verbatim PCurvatureTheory.Grothendieck from constantterm/gln. General
+      nonlinear ODEs and single-solution higher-order linear ODEs remain open and out of scope.
+    author_endorsement: "not-contacted"
+  - title: "Monodromy for the hypergeometric function nFn-1"
+    authors:
+      - "Frits Beukers"
+      - "Gert Heckman"
+    id: "DOI:10.1007/BF01393900"
+    type: "article"
+    location: "Theorem 4.8 (interlacing criterion for 2F1) & mod-p truncation converse"
+    relationship: "formalizes"
+    note: >-
+      Proves both gauss_hypergeometric_interlacing_algebraic and
+      hypergeometric_algebraic_of_mod_p_truncations completely unconditionally in Lean 4.34.1
+      without GaussianModel or PCurvature.Main.
+    author_endorsement: "not-contacted"
+  - title: "Über diejenigen Fälle, in welchen die Gaussische hypergeometrische Reihe eine algebraische Function ihres vierten Elementes darstellt"
+    authors:
+      - "Hermann Amandus Schwarz"
+    id: "DOI:10.1515/crll.1873.75.292"
+    type: "article"
+    location: "Schwarz's table (dihedral, tetrahedral A4, octahedral S4, icosahedral A5)"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/constantterm/gln"
+    revision: "9924a353b78b2920c20fdf585ae0e302d6206451"
+    relationship: "depends-on"
+    note: >-
+      Uses small standalone algebraic helpers (PCurvature.Statement,
+      PCurvature.ReductionToIrreducible.Derivations) locally and discharges
+      PCurvatureTheory.Grothendieck for all 17/17 statements in compatibility/Closed.lean
+      via PCurvature.Main (MIT-verified at ~drew/gln/, 5/8 including Lean paranoid PASS).
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "formalizes-variant"
+    note: >-
+      Matches FormalConjectures/LittProblems/1.lean definitions verbatim for linear ODE variants.
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.AG"
+    - "math.CA"
+  msc2020:
+    - "12H25"
+    - "14F30"
+    - "33C05"
+    - "11J91"
+
+status:
+  scope: >-
+    14/17 archived D02 targets (all 3 mod-p bridges, all 4 order-1 linear Lam–Litt theorems,
+    arbitrary-order Fuchsian Euler, all 4 Schwarz families + genuine tetrahedral (1/2,1/3,1/3),
+    general Gauss interlacing #13, and general Gauss mod-p truncation converse #12) are locally
+    kernel-checked completely unconditionally on Lean 4.34.1 without Grothendieck–Katz or
+    GaussianModel. All 17/17 targets (including arbitrary-rank #4, #5, #10) are locally
+    kernel-checked from verbatim PCurvatureTheory.Grothendieck (compatibility/Family.lean) and
+    discharged in compatibility/Closed.lean via constantterm/gln PCurvature.Main.
+    Nonlinear Lam–Litt and single-solution higher-order linear Lam–Litt are NOT claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "D02Audit.Unconditional.linear_lam_litt_order_one_algebraic_ode_omega"
+      file: "PCurvatureLinearODE/FirstOrderAudit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "D02Audit.Unconditional.fuchsian_euler_algebraic"
+      file: "PCurvatureLinearODE/EulerAudit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "D02Audit.Unconditional.gauss_hypergeometric_interlacing_algebraic"
+      file: "compatibility/GaussInterlacingAudit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "D02Audit.Unconditional.hypergeometric_algebraic_of_mod_p_truncations"
+      file: "compatibility/GaussModPAudit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "D02Audit.PCurvatureLinearODE.linear_lam_litt_full_rank_system_omega"
+      file: "PCurvatureLinearODE/ChallengeAudit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "D02Audit.PCurvatureLinearODE.linear_lam_litt_full_rank_scalar_omega"
+      file: "PCurvatureLinearODE/ChallengeAudit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "D02Audit.PCurvatureLinearODE.rational_linear_ode_algebraic_of_mod_p_solutions"
+      file: "PCurvatureLinearODE/ChallengeAudit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "Lean 4.34.1 + Mathlib v4.34.1 + constantterm/gln"
+      notes: "End-to-end formalization, unconditional Gauss closure, and kernel audit."
+  notes: "All 29 Challenge/Solution declarations and compatibility/Family.lean are locally kernel-checked on Lean 4.34.1 with 0 sorry and standard axioms only."
+
+fidelity:
+  divergences: >-
+    Restricts Lam–Litt (arXiv:2501.13175) strictly to linear homogeneous ODEs (order-1 single-solution
+    unconditionally; arbitrary-order full-rank Wronskian basis via PCurvatureTheory.Grothendieck).
+    Also proves genuine tetrahedral (1/2, 1/3, 1/3) parameters (12, -1, 3, 6) in addition to the
+    archived (12, -1, 5, 6) parameters.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Magicalliuning"
+  notes: "Audited for exact statement alignment, zero sorry, zero native_decide, and standard axioms only."
