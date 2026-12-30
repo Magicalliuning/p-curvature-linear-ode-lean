@@ -7,10 +7,14 @@ Copyright 2026 The Formal Conjectures Authors.
 FormalConjectures/LittProblems/1.lean, Apache-2.0, commit
 afa871bc41c37d66121cea679f4e2c3553ac5e7a. Local names and Lean 4.34.1 syntax.
 -/
-import PCurvatureLinearODE.Rational
-import PCurvatureLinearODE.System
-import PCurvatureLinearODE.Lowering
-import Mathlib.Data.Nat.PrimeFin
+module
+
+public import PCurvatureLinearODE.Rational
+public import PCurvatureLinearODE.System
+public import PCurvatureLinearODE.Lowering
+public import Mathlib.Data.Nat.PrimeFin
+
+@[expose] public section
 
 /-! Linear statements with rational polynomial coefficients.  SystemCriterion
 is an argument of the algebraicity results except in the degree-lowering case. -/
@@ -113,7 +117,3 @@ theorem linear_lam_litt_order_one_integrality
 
 end PCurvatureLinearODE.Transfer
 
-#print axioms PCurvatureLinearODE.Transfer.lowering_integral
-#print axioms PCurvatureLinearODE.Transfer.linear_lam_litt_full_rank_scalar_omega
-#print axioms PCurvatureLinearODE.Transfer.linear_lam_litt_order_one_omega
-#print axioms PCurvatureLinearODE.Transfer.linear_lam_litt_order_one_integrality

@@ -1,9 +1,13 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.DihedralSystem
-import PCurvatureLinearODE.QuadraticAlgebraic
-import PCurvatureLinearODE.ChallengeAudit
+module
+
+public import PCurvatureLinearODE.DihedralSystem
+public import PCurvatureLinearODE.QuadraticAlgebraic
+public import PCurvatureLinearODE.ChallengeAudit
+
+@[expose] public section
 
 /-! Direct proof for the entire dihedral family. No hypothesis on
 the expansion center or on the p-curvature of the equation. -/
@@ -46,4 +50,3 @@ theorem schwarz_dihedral_algebraic
   exact hp.rational ht hta a b hb hr
 
 end D02Audit.Unconditional
-#print axioms D02Audit.Unconditional.schwarz_dihedral_algebraic

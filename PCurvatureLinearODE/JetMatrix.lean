@@ -2,8 +2,12 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.Jets
-import Mathlib.LinearAlgebra.Matrix.Adjugate
+module
+
+public import PCurvatureLinearODE.Jets
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+
+@[expose] public section
 
 /-! Finite-precision elimination for systems, including the single-column
 case. The entries are power series. No determinant is assumed to be a
@@ -83,5 +87,3 @@ theorem single_column {H : Matrix ι ι ℚ⟦X⟧} {Y : Matrix ι κ ℚ⟦X⟧
 end
 end PCurvatureLinearODE.Jets
 
-#print axioms PCurvatureLinearODE.Jets.right_cancel
-#print axioms PCurvatureLinearODE.Jets.single_column

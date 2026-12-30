@@ -1,8 +1,12 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import compatibility.GaussInterlacingAudit
-import PCurvatureLinearODE.GaussModPConverse
+module
+
+public import compatibility.GaussInterlacingAudit
+public import PCurvatureLinearODE.GaussModPConverse
+
+@[expose] public section
 
 /-!
 Unconditional closure of D02 statement #12 (`hypergeometric_algebraic_of_mod_p_truncations`)
@@ -45,4 +49,3 @@ theorem hypergeometric_algebraic_of_mod_p_truncations
   exact hypergeom_series_of_allHypergeomAlg hD (allHypergeomAlg_of_mod_p_sols hD A B C hmod')
 
 end D02Audit.Unconditional
-#print axioms D02Audit.Unconditional.hypergeometric_algebraic_of_mod_p_truncations

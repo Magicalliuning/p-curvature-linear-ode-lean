@@ -2,7 +2,11 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-!
 Transport of strict residue order from a denominator D to a larger
@@ -68,6 +72,3 @@ theorem inverse {D p : ℕ} (hp : p.Coprime D) :
 end Residues
 end PCurvatureLinearODE
 
-#print axioms PCurvatureLinearODE.Residues.lift
-#print axioms PCurvatureLinearODE.Residues.compare
-#print axioms PCurvatureLinearODE.Residues.inverse

@@ -3,9 +3,13 @@ Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 Classical polynomial covers for hypergeometric equations. The differential
 criterion is implemented using integral polynomial identities.
 -/
-import PCurvatureLinearODE.KleinNormal
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Polynomial.Derivative
+module
+
+public import PCurvatureLinearODE.KleinNormal
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.Polynomial.Derivative
+
+@[expose] public section
 
 noncomputable section
 namespace D02Klein
@@ -82,4 +86,3 @@ theorem root [IsAlgClosed F] (D : Derivation ℤ F F) (z : R)
 
 end Cover
 end D02Klein
-#print axioms D02Klein.Cover.root

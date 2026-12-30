@@ -2,10 +2,14 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.Clearing
-import PCurvatureLinearODE.GaussScalar
-import PCurvatureLinearODE.Companion
-import Mathlib.RingTheory.Algebraic.Basic
+module
+
+public import PCurvatureLinearODE.Clearing
+public import PCurvatureLinearODE.GaussScalar
+public import PCurvatureLinearODE.Companion
+public import Mathlib.RingTheory.Algebraic.Basic
+
+@[expose] public section
 
 noncomputable section
 namespace PCurvatureLinearODE.Transfer
@@ -78,6 +82,3 @@ theorem rational_linear_ode_algebraic_of_mod_p_solutions
   exact fun L _ _ s y hy => hSF r aZ (clear_ne hd ha h) hmod L s y (clear_at h L s y hy)
 
 end PCurvatureLinearODE.Transfer
-#print axioms PCurvatureLinearODE.Transfer.clear_operator
-#print axioms PCurvatureLinearODE.Transfer.clear_at_zero
-#print axioms PCurvatureLinearODE.Transfer.rational_linear_ode_algebraic_of_mod_p_solutions

@@ -7,13 +7,17 @@ D02 modifications: minimal imports and local namespace to permit comparison
 to the upstream definitions in the same Lean environment. No use of the
 algebraicity theorem.
 -/
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Algebra.Polynomial.BigOperators
-import Mathlib.Data.Matrix.Basic
+module
+
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Algebra.Polynomial.BigOperators
+public import Mathlib.Data.Matrix.Basic
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 noncomputable section
 namespace PCurvatureLinearODE.Transfer
@@ -86,6 +90,3 @@ theorem higher_solves {B : Type*} [CommRing B] (f : R[X] →+* B) (D : B →+ B)
 
 end PCurvatureLinearODE.Transfer
 
-#print axioms PCurvatureLinearODE.Transfer.higher_solves
-#print axioms PCurvatureLinearODE.Transfer.natDegree_higher_le
-#print axioms PCurvatureLinearODE.Transfer.higher_map

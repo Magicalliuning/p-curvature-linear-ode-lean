@@ -8,10 +8,14 @@ D02 modifications by Liuning Peng with OpenAI Codex: selective imports,
 Lean 4.34.1 port, module and namespace changes, and exposed helper lemmas.
 These arithmetic results are credited to the original proof.
 -/
-import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
-import Mathlib.Analysis.PSeries
+module
+
+public import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
+public import Mathlib.Analysis.PSeries
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 namespace PCurvatureLinearODE.Honda
 open Filter NumberField IsDedekindDomain Topology nonZeroDivisors
@@ -459,4 +463,3 @@ lemma exists_prime_not_two_ideals_of_absNorm (L : Type*) [Field L] [NumberField 
 
 
 end PCurvatureLinearODE.Honda
-#print axioms PCurvatureLinearODE.Honda.exists_prime_not_two_ideals_of_absNorm

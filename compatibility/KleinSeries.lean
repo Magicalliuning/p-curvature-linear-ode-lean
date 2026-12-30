@@ -4,8 +4,12 @@ The differential extension and the descent for constants use
 constantterm/gln 9924a353b78b, PCurvature.ReductionToIrreducible.Derivations.
 The constants argument follows the last step of AlgebraicBasis.isAlgebraic.
 -/
-import PCurvature.ReductionToIrreducible.Derivations
-import PCurvatureLinearODE.KleinEquation
+module
+
+public import PCurvatureLinearODE.Derivations
+public import PCurvatureLinearODE.KleinEquation
+
+@[expose] public section
 
 namespace D02Klein
 open Polynomial PCurvatureTheory.Reduce
@@ -47,4 +51,3 @@ theorem Cover.series (A : Cover) (s : K) (y : K⟦X⟧)
     using congrArg φ he
 
 end D02Klein
-#print axioms D02Klein.Cover.series

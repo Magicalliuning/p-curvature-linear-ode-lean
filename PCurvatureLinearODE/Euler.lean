@@ -2,11 +2,15 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.GaussScalar
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.LinearAlgebra.Vandermonde
+module
+
+public import PCurvatureLinearODE.GaussScalar
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 noncomputable section
 namespace PCurvatureLinearODE
@@ -167,6 +171,3 @@ lemma evalDiffOp_fuchsianEuler_pow {R : Type*} [CommRing R] (f : ℤ →+* R) (b
 
 end PCurvatureLinearODE
 
-#print axioms PCurvatureLinearODE.fuchsianEulerCoeff_top_ne_zero
-#print axioms PCurvatureLinearODE.evalDiffOp_eulerStep
-#print axioms PCurvatureLinearODE.evalDiffOp_fuchsianEuler_pow

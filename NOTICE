@@ -1,0 +1,15 @@
+This repository contains original Lean 4 code by Liuning Peng / Magicalliuning (Apache-2.0)
+together with:
+
+1. Verbatim Lam–Litt predicate definitions (`IsSolutionOfAlgebraicODE`, `ℤAdjoinInvNat`,
+   `IsCoeffIntegralAdjointInvNat`, `omegaIntegral`, `omegaSuperlinear`) adapted from
+   `google-deepmind/formal-conjectures` (`FormalConjectures/LittProblems/1.lean`), Apache-2.0.
+2. Verbatim `PCurvatureTheory` statement definitions (`higher`, `ZeroCurvature`, `Grothendieck`,
+   `ScalarForm`), the standalone 117-line derivation extension helper
+   `PCurvatureLinearODE/Derivations.lean` (from `PCurvature/ReductionToIrreducible/Derivations.lean`),
+   and `PCurvatureLinearODE/ScalarTransfer.lean` (adapted from
+   `PCurvature/ReductionToIrreducible/SolutionsModuloPrime.lean` and
+   `PCurvature/EquivalentForms/Variants.lean`), from `constantterm/gln` commit
+   `9924a353b78b2920c20fdf585ae0e302d6206451` (Apache-2.0; independently audited at
+   https://math.mit.edu/~drew/gln/).
+3. Rank-one arithmetic integration arguments adapted from Cameron-Lyons.

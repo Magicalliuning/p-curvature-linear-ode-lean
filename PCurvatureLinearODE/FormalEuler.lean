@@ -1,7 +1,11 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.Euler
+module
+
+public import PCurvatureLinearODE.Euler
+
+@[expose] public section
 
 /-! Euler composition after base change to a power series ring.
 The expansion map may be centered anywhere. -/
@@ -69,5 +73,3 @@ theorem act_succ (s : K) (b c : ℤ) (r : ℕ) (a : Fin (r+1) → ℤ) (y : K⟦
   rw [fuchsianEulerCoeff,op_step _ _ _ _ _ _ (fuchsianEulerCoeff_gt _ _ _ _ _ (Nat.lt_succ_self r))]
 
 end D02Euler
-#print axioms D02Euler.op_step
-#print axioms D02Euler.act_succ

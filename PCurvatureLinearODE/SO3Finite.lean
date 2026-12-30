@@ -1,19 +1,23 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Matrix.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.GroupTheory.GroupAction.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.GroupTheory.GroupAction.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 Elementary homomorphism `U(2) → SO(3)` via Pauli matrices and the pole-orbit
@@ -1044,9 +1048,3 @@ theorem finite_SO3_dichotomy
           exact hpow_stab v g (Finset.mem_filter.mpr ⟨hg, hgv⟩)
 
 end D02SO3
-#print axioms D02SO3.toSO3_one
-#print axioms D02SO3.toSO3_mul
-#print axioms D02SO3.toSO3_orth
-#print axioms D02SO3.toSO3_det
-#print axioms D02SO3.toSO3_eq_one_iff
-#print axioms D02SO3.finite_SO3_dichotomy

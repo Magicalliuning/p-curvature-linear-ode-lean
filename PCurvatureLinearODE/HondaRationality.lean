@@ -8,11 +8,15 @@ D02 modifications by Liuning Peng with OpenAI Codex: selective imports,
 Lean 4.34.1 port, module and namespace changes, and exposed helper lemmas.
 These arithmetic results are credited to the original proof.
 -/
-import PCurvatureLinearODE.HondaCounting
-import Mathlib.NumberTheory.NumberField.Discriminant.Different
-import Mathlib.RingTheory.Localization.Integral
+module
+
+public import PCurvatureLinearODE.HondaCounting
+public import Mathlib.NumberTheory.NumberField.Discriminant.Different
+public import Mathlib.RingTheory.Localization.Integral
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 namespace PCurvatureLinearODE.Honda
 open Filter NumberField IsDedekindDomain Topology nonZeroDivisors
@@ -670,4 +674,3 @@ lemma rat_of_cofinite_prime_subfield {E : Type} [Field E] [NumberField E] (r : E
 
 
 end PCurvatureLinearODE.Honda
-#print axioms PCurvatureLinearODE.Honda.rat_of_cofinite_prime_subfield

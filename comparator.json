@@ -32,9 +32,10 @@
     "D02Audit.Unconditional.schwarz_octahedral_algebraic",
     "D02Audit.Unconditional.schwarz_icosahedral_algebraic"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
+    "Quot.sound",
+    "Classical.choice"
   ]
 }

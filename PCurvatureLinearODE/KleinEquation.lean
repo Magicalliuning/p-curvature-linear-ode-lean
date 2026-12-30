@@ -1,8 +1,12 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.KleinCoordinate
-import PCurvatureLinearODE.KleinPullback
+module
+
+public import PCurvatureLinearODE.KleinCoordinate
+public import PCurvatureLinearODE.KleinPullback
+
+@[expose] public section
 
 namespace D02Klein
 open Polynomial
@@ -53,4 +57,3 @@ theorem Cover.algebraic (A : Cover) (D : Derivation ℤ F F)
     simpa only [map_mul,map_sub,map_pow,map_one,map_natCast] using congrArg (aeval t) A.hess
 
 end D02Klein
-#print axioms D02Klein.Cover.algebraic

@@ -2,8 +2,12 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.GaussBlocks
-import PCurvatureLinearODE.Residues
+module
+
+public import PCurvatureLinearODE.GaussBlocks
+public import PCurvatureLinearODE.Residues
+
+@[expose] public section
 
 /-!
 The sufficient direction of the Gauss residue criterion at the level of
@@ -124,5 +128,3 @@ theorem hypergeom_mod_p_basis_of_interlacing
 
 end PCurvatureLinearODE
 
-#print axioms PCurvatureLinearODE.interlacing_lifts_mod_p
-#print axioms PCurvatureLinearODE.hypergeom_mod_p_basis_of_interlacing

@@ -5,11 +5,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 The two integrality predicates are restated from The Formal Conjectures Authors,
 FormalConjectures/LittProblems/1.lean (Apache-2.0). Local namespace only.
 -/
-import Mathlib.NumberTheory.Padics.PadicNorm
-import Mathlib.Data.Rat.Lemmas
-import Mathlib.RingTheory.PowerSeries.Derivative
-import Mathlib.Analysis.SpecificLimits.Basic
+module
+
+public import Mathlib.NumberTheory.Padics.PadicNorm
+public import Mathlib.Data.Rat.Lemmas
+public import Mathlib.RingTheory.PowerSeries.Derivative
+public import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 noncomputable section
 namespace PCurvatureLinearODE.Transfer
@@ -50,5 +54,3 @@ lemma unit_large {p : ℕ} [Fact p.Prime] {x : ℚ} (hx : x ≠ 0)
 
 end PCurvatureLinearODE.Transfer
 
-#print axioms PCurvatureLinearODE.Transfer.eventually_ge_linear
-#print axioms PCurvatureLinearODE.Transfer.unit_large

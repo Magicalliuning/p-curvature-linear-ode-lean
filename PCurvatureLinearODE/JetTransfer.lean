@@ -2,8 +2,12 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.Higher
-import PCurvatureLinearODE.JetMatrix
+module
+
+public import PCurvatureLinearODE.Higher
+public import PCurvatureLinearODE.JetMatrix
+
+@[expose] public section
 
 /-! A finite criterion for p-curvature, with a different consequence
 for a single nonzero column. -/
@@ -88,5 +92,3 @@ theorem one_column (q : ℤ[X]) (A : Matrix ι ι ℤ[X]) (Y : Matrix ι κ ℚ�
 
 end PCurvatureLinearODE.Transfer
 
-#print axioms PCurvatureLinearODE.Transfer.full_rank
-#print axioms PCurvatureLinearODE.Transfer.one_column

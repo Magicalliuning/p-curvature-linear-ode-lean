@@ -1,10 +1,14 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.HypergeomClosure
-import PCurvatureLinearODE.KleinTetra
-import PCurvatureLinearODE.KleinOcta
-import PCurvatureLinearODE.KleinIcosa
+module
+
+public import PCurvatureLinearODE.HypergeomClosure
+public import PCurvatureLinearODE.KleinTetra
+public import PCurvatureLinearODE.KleinOcta
+public import PCurvatureLinearODE.KleinIcosa
+
+@[expose] public section
 
 /-!
 All 14 non-dihedral Schwarz algebraicity classes derived from the three
@@ -604,23 +608,3 @@ theorem alg_canon14 : AllHypergeomAlg (9 / 10) (3 / 10) (3 / 5) := by
   exact shift_from irred_icosa10 0 1 0 (by norm_num) (by norm_num) (by norm_num)
 
 end D02Gauss
-#print axioms D02Gauss.alg_tetra1
-#print axioms D02Gauss.alg_octa1
-#print axioms D02Gauss.alg_icosa1
-#print axioms D02Gauss.alg_icosa2
-#print axioms D02Gauss.alg_icosa3
-#print axioms D02Gauss.alg_icosa4
-#print axioms D02Gauss.alg_canon01
-#print axioms D02Gauss.alg_canon02
-#print axioms D02Gauss.alg_canon03
-#print axioms D02Gauss.alg_canon04
-#print axioms D02Gauss.alg_canon05
-#print axioms D02Gauss.alg_canon06
-#print axioms D02Gauss.alg_canon07
-#print axioms D02Gauss.alg_canon08
-#print axioms D02Gauss.alg_canon09
-#print axioms D02Gauss.alg_canon10
-#print axioms D02Gauss.alg_canon11
-#print axioms D02Gauss.alg_canon12
-#print axioms D02Gauss.alg_canon13
-#print axioms D02Gauss.alg_canon14

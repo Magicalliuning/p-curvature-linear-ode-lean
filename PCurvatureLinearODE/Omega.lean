@@ -2,8 +2,12 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.JetTransfer
-import PCurvatureLinearODE.Precision
+module
+
+public import PCurvatureLinearODE.JetTransfer
+public import PCurvatureLinearODE.Precision
+
+@[expose] public section
 
 noncomputable section
 namespace PCurvatureLinearODE.Transfer
@@ -84,5 +88,3 @@ theorem singular_curvature_of_one_solution
 
 end PCurvatureLinearODE.Transfer
 
-#print axioms PCurvatureLinearODE.Transfer.zero_curvature_of_fundamental_matrix
-#print axioms PCurvatureLinearODE.Transfer.singular_curvature_of_one_solution

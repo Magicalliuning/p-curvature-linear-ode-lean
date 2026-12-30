@@ -1,7 +1,7 @@
 {
   "schema_note": "Palomar Registry intake payload & metadata bundle for Magicalliuning/p-curvature-linear-ode-lean",
   "repository": "Magicalliuning/p-curvature-linear-ode-lean",
-  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
   "comparator_config_path": "comparator.json",
   "formalization_metadata_path": "formalization.yaml",
   "authorization_relationship": "I am a responsible author or maintainer",
@@ -13,8 +13,8 @@
   },
   "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
+    "Quot.sound",
+    "Classical.choice"
   ],
   "target_declarations": [
     "D02Audit.PCurvatureLinearODE.zeroCurvature_of_omegaIntegral_system",
@@ -48,7 +48,7 @@
     "D02Audit.Unconditional.schwarz_icosahedral_algebraic"
   ],
   "classification": {
-    "arxiv": ["math.NT", "math.AG", "math.CA"],
+    "arxiv": ["math.NT", "math.AG"],
     "msc2020": ["12H25", "14F30", "33C05", "11J91"]
   },
   "submission_notes": "Requires Palomar reusable workflow preflight and explicit user confirmation before POST /register."

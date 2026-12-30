@@ -2,10 +2,14 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.Higher
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.RingTheory.PowerSeries.Derivative
+module
+
+public import PCurvatureLinearODE.Higher
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! A counterexample to the implication from one integral solution to
 flatness of the given system. This is not a counterexample to Lam–Litt. -/
@@ -50,6 +54,3 @@ theorem singular_not_zero (p : ℕ) (hp : p.Prime) :
     exact hp.not_dvd_one (by exact_mod_cast hd)
 end PCurvatureLinearODE.Transfer.Example
 
-#print axioms PCurvatureLinearODE.Transfer.Example.integral
-#print axioms PCurvatureLinearODE.Transfer.Example.solves
-#print axioms PCurvatureLinearODE.Transfer.Example.singular_not_zero

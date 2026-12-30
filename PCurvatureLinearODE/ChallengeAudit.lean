@@ -5,12 +5,16 @@ Definitions restated from constantterm/gln 9924a353b78b and
 Copyright 2026 The Formal Conjectures Authors, FormalConjectures/LittProblems/1.lean.
 Both sources are Apache-2.0. Changes consist of local names and Lean 4.34.1 notation.
 -/
-import PCurvatureLinearODE.RHS
-import PCurvatureLinearODE.RationalSystem
-import PCurvatureLinearODE.Schwarz
-import PCurvatureLinearODE.EulerBasis
-import PCurvatureLinearODE.Obstruction
-import PCurvatureLinearODE.BlockCriterion
+module
+
+public import PCurvatureLinearODE.RHS
+public import PCurvatureLinearODE.RationalSystem
+public import PCurvatureLinearODE.Schwarz
+public import PCurvatureLinearODE.EulerBasis
+public import PCurvatureLinearODE.Obstruction
+public import PCurvatureLinearODE.BlockCriterion
+
+@[expose] public section
 
 /-!
 D02 author check of the archived challenge, with definitions in a separate
@@ -368,31 +372,14 @@ end PCurvatureLinearODE
 
 end D02Audit
 
-#print axioms D02Audit.PCurvatureLinearODE.zeroCurvature_of_omegaIntegral_system
-#print axioms D02Audit.PCurvatureLinearODE.hypergeom_mod_p_basis_of_interlacing
 
-#print axioms D02Audit.PCurvatureLinearODE.fuchsian_euler_mod_p_basis
-#print axioms D02Audit.PCurvatureLinearODE.linear_lam_litt_full_rank_system_omega
 
-#print axioms D02Audit.PCurvatureLinearODE.linear_lam_litt_full_rank_scalar_omega
 
-#print axioms D02Audit.PCurvatureLinearODE.linear_lam_litt_order_one_omega
 
-#print axioms D02Audit.PCurvatureLinearODE.linear_lam_litt_order_one_integrality
 
-#print axioms D02Audit.PCurvatureLinearODE.linear_lam_litt_order_one_algebraic_ode_omega
 
-#print axioms D02Audit.PCurvatureLinearODE.linear_lam_litt_order_one_algebraic_ode_integrality
 
-#print axioms D02Audit.PCurvatureLinearODE.rational_linear_ode_algebraic_of_mod_p_solutions
 
-#print axioms D02Audit.PCurvatureLinearODE.fuchsian_euler_algebraic
-#print axioms D02Audit.PCurvatureLinearODE.hypergeometric_algebraic_of_mod_p_truncations
 
-#print axioms D02Audit.PCurvatureLinearODE.gauss_hypergeometric_interlacing_algebraic
 
-#print axioms D02Audit.PCurvatureLinearODE.schwarz_dihedral_algebraic
 
-#print axioms D02Audit.PCurvatureLinearODE.schwarz_tetrahedral_algebraic
-#print axioms D02Audit.PCurvatureLinearODE.schwarz_octahedral_algebraic
-#print axioms D02Audit.PCurvatureLinearODE.schwarz_icosahedral_algebraic

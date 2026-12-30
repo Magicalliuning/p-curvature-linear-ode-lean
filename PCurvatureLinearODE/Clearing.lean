@@ -2,9 +2,13 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.RingTheory.Localization.Integral
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.Algebra.Polynomial.AlgebraMap
+module
+
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+
+@[expose] public section
 
 open Polynomial
 namespace PCurvatureLinearODE.Transfer
@@ -28,4 +32,3 @@ theorem clear_family {ι : Type*} [Finite ι] (a : ι → ℚ[X]) :
   exact ⟨b,hb⟩
 
 end PCurvatureLinearODE.Transfer
-#print axioms PCurvatureLinearODE.Transfer.clear_family

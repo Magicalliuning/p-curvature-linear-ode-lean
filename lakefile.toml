@@ -1,36 +1,27 @@
-name = "p-curvature-linear-ode-lean"
-version = "0.2.0"
-defaultTargets = ["Solution"]
+name = "p_curvature_linear_ode_lean"
+version = "0.3.0"
+defaultTargets = ["PCurvatureLinearODE", "compatibility", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
 
 [[require]]
-name = "gln"
-git = "https://github.com/constantterm/gln"
-rev = "9924a353b78b2920c20fdf585ae0e302d6206451"
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
 name = "PCurvatureLinearODE"
-leanOptions = [
-  {name = "autoImplicit", value = false},
-  {name = "relaxedAutoImplicit", value = false}
-]
 
 [[lean_lib]]
 name = "compatibility"
-leanOptions = [
-  {name = "autoImplicit", value = false},
-  {name = "relaxedAutoImplicit", value = false}
-]
 
 [[lean_lib]]
 name = "Challenge"
-leanOptions = [
-  {name = "autoImplicit", value = false},
-  {name = "relaxedAutoImplicit", value = false}
-]
+roots = ["Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-leanOptions = [
-  {name = "autoImplicit", value = false},
-  {name = "relaxedAutoImplicit", value = false}
-]
+roots = ["Solution"]

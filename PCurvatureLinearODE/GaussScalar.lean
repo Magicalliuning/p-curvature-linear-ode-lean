@@ -7,11 +7,15 @@ PCurvature/EquivalentForms/Variants.lean, commit
 9924a353b78b2920c20fdf585ae0e302d6206451, Apache-2.0.
 The local name avoids a clash when importing PCurvature.Main.
 -/
-import PCurvatureLinearODE.Interlacing
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.RingTheory.Algebraic.Defs
-import Mathlib.RingTheory.PowerSeries.Derivative
+module
+
+public import PCurvatureLinearODE.Interlacing
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.RingTheory.Algebraic.Defs
+public import Mathlib.RingTheory.PowerSeries.Derivative
+
+@[expose] public section
 
 /-! Conditional corollaries. The scalar p-curvature criterion is an explicit
 argument, never introduced as an axiom. -/
@@ -67,5 +71,3 @@ theorem gauss_hypergeometric_interlacing_algebraic
 
 end PCurvatureLinearODE
 
-#print axioms PCurvatureLinearODE.hypergeometric_algebraic_of_mod_p_truncations
-#print axioms PCurvatureLinearODE.gauss_hypergeometric_interlacing_algebraic

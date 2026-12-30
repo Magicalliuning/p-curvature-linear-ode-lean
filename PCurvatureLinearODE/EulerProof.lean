@@ -1,9 +1,13 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.EulerEigen
-import PCurvatureLinearODE.FormalEuler
-import Mathlib.RingTheory.Algebraic.Integral
+module
+
+public import PCurvatureLinearODE.EulerEigen
+public import PCurvatureLinearODE.FormalEuler
+public import Mathlib.RingTheory.Algebraic.Integral
+
+@[expose] public section
 
 /-!
 For distinct exponents, splitting off one Euler factor reduces the order.
@@ -90,4 +94,3 @@ theorem euler_split (s : K) (b c : ℤ) (hb : b ≠ 0) (r : ℕ) (a : Fin r → 
     exact hu'
 
 end D02Euler
-#print axioms D02Euler.euler_split

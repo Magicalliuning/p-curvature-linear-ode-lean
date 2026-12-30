@@ -1,10 +1,14 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import compatibility.KleinSeries
-import PCurvatureLinearODE.KleinTetra
-import PCurvatureLinearODE.EulerProof
-import PCurvatureLinearODE.ChallengeAudit
+module
+
+public import compatibility.KleinSeries
+public import PCurvatureLinearODE.KleinTetra
+public import PCurvatureLinearODE.EulerProof
+public import PCurvatureLinearODE.ChallengeAudit
+
+@[expose] public section
 
 namespace D02Audit.Unconditional
 open Polynomial D02Klein D02Euler _root_.D02Audit.PCurvatureLinearODE
@@ -35,4 +39,3 @@ theorem schwarz_tetrahedral_233 :
   linear_combination 2 * he
 
 end D02Audit.Unconditional
-#print axioms D02Audit.Unconditional.schwarz_tetrahedral_233

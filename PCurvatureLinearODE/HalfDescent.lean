@@ -1,8 +1,12 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.HalfPair
-import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+module
+
+public import PCurvatureLinearODE.HalfPair
+public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+
+@[expose] public section
 
 /-! Descent for powers with algebraic, possibly nonconstant norm. -/
 noncomputable section
@@ -67,6 +71,3 @@ theorem descend (hn : IsAlgebraic K[X] (N x u v)) {k : ℕ} (hk : 0 < k)
   exact hu.restrictScalars K[X]
 
 end D02Half
-#print axioms D02Half.trace_degree
-#print axioms D02Half.trace_eval
-#print axioms D02Half.descend

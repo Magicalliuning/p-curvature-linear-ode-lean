@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Verification script for Magicalliuning/p-curvature-linear-ode-lean
+# Verification script for Magicalliuning/p-curvature-linear-ode-lean (Lean 4.35.0 pure Mathlib)
 set -euo pipefail
 
 export LEAN_NUM_THREADS=1
@@ -20,11 +20,11 @@ for f in PCurvatureLinearODE/*.lean compatibility/*.lean Solution.lean; do
 done
 echo "Static audit passed: 0 sorry, 0 admit, 0 native_decide, 0 custom axiom."
 
-echo "=== 2. Build Challenge & Solution ==="
-lake build Challenge Solution
+echo "=== 2. Build pure-Mathlib library, Challenge & Solution ==="
+lake build PCurvatureLinearODE compatibility Challenge Solution
 
 echo "=== 3. Axiom audit ==="
-OUT=$(lake env lean Solution.lean 2>&1)
+OUT=$(lake env lean scripts/CheckAxioms.lean 2>&1)
 echo "$OUT"
 if echo "$OUT" | grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler"; then
   echo "FAIL: non-standard axiom detected!"

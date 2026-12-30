@@ -1,8 +1,12 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.SchwarzPullbacks
-import PCurvatureLinearODE.InterlacingClassify
+module
+
+public import PCurvatureLinearODE.SchwarzPullbacks
+public import PCurvatureLinearODE.InterlacingClassify
+
+@[expose] public section
 
 /-!
 Unconditional algebraicity of ALL solutions of the Gauss hypergeometric
@@ -939,4 +943,3 @@ theorem allHypergeomAlg_of_interlacing {D : ℕ} {A B C : ℤ}
     exact halg120
 
 end D02Gauss
-#print axioms D02Gauss.allHypergeomAlg_of_interlacing

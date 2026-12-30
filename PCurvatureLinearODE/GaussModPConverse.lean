@@ -1,9 +1,13 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.GaussInterlacing
-import PCurvatureLinearODE.ScalarTransfer
-import Mathlib.NumberTheory.LSeries.PrimesInAP
+module
+
+public import PCurvatureLinearODE.GaussInterlacing
+public import PCurvatureLinearODE.ScalarTransfer
+public import Mathlib.NumberTheory.LSeries.PrimesInAP
+
+@[expose] public section
 
 /-!
 Unconditional converse for the Gauss hypergeometric equation modulo `p`:
@@ -1424,4 +1428,3 @@ theorem allHypergeomAlg_of_mod_p_sols {D : ℕ} (hD : 0 < D) (A B C : ℤ)
   exact allHypergeomAlg_of_interlacing hI
 
 end D02Gauss
-#print axioms D02Gauss.allHypergeomAlg_of_mod_p_sols

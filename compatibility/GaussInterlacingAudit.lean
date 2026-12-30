@@ -1,9 +1,13 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvature.ReductionToIrreducible.Derivations
-import PCurvatureLinearODE.GaussInterlacing
-import PCurvatureLinearODE.ChallengeAudit
+module
+
+public import PCurvatureLinearODE.Derivations
+public import PCurvatureLinearODE.GaussInterlacing
+public import PCurvatureLinearODE.ChallengeAudit
+
+@[expose] public section
 
 /-!
 Unconditional closure of D02 statement #13 (`gauss_hypergeometric_interlacing_algebraic`)
@@ -196,4 +200,3 @@ theorem gauss_hypergeometric_interlacing_algebraic
     (allHypergeomAlg_of_interlacing hI)
 
 end D02Audit.Unconditional
-#print axioms D02Audit.Unconditional.gauss_hypergeometric_interlacing_algebraic

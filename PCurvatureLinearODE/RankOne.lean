@@ -2,10 +2,14 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.HondaBridge
-import PCurvatureLinearODE.RatioWitness
-import PCurvatureLinearODE.RHS
-import PCurvatureLinearODE.ConstantCoefficients
+module
+
+public import PCurvatureLinearODE.HondaBridge
+public import PCurvatureLinearODE.RatioWitness
+public import PCurvatureLinearODE.RHS
+public import PCurvatureLinearODE.ConstantCoefficients
+
+@[expose] public section
 
 /-!
 Order-one homogeneous linear Lam–Litt using the rank-one arithmetic
@@ -104,7 +108,3 @@ theorem rank_one_localized {f : ℚ⟦X⟧} {g : MvRatFunc (Fin 2) ℚ}
   exact rank_one_homogeneous_rhs hODE hlin ω hω
 
 end PCurvatureLinearODE.Transfer
-#print axioms PCurvatureLinearODE.Transfer.rank_one_integer
-#print axioms PCurvatureLinearODE.Transfer.rank_one_omega
-#print axioms PCurvatureLinearODE.Transfer.rank_one_homogeneous_rhs
-#print axioms PCurvatureLinearODE.Transfer.rank_one_localized

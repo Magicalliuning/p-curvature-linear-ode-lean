@@ -2,10 +2,14 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.Precision
-import Mathlib.Data.Nat.Factorial.BigOperators
-import Mathlib.Data.Nat.Prime.Infinite
-import Mathlib.RingTheory.Algebraic.Basic
+module
+
+public import PCurvatureLinearODE.Precision
+public import Mathlib.Data.Nat.Factorial.BigOperators
+public import Mathlib.Data.Nat.Prime.Infinite
+public import Mathlib.RingTheory.Algebraic.Basic
+
+@[expose] public section
 
 /-!
 A single-solution case of linear Lam–Litt independent of the p-curvature
@@ -135,5 +139,3 @@ theorem algebraic_of_lowering {r m : ℕ} (f : ℚ⟦X⟧) (c : ℚ) (hc : c ≠
   exact isAlgebraic_algebraMap _
 
 end PCurvatureLinearODE.Transfer
-#print axioms PCurvatureLinearODE.Transfer.polynomial_of_lowering
-#print axioms PCurvatureLinearODE.Transfer.algebraic_of_lowering

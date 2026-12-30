@@ -7,9 +7,13 @@ FormalConjecturesForMathlib/FieldTheory/MvRatFunc/Defs.lean
 and FormalConjectures/LittProblems/1.lean, commit
 afa871bc41c37d66121cea679f4e2c3553ac5e7a. Local namespace, Lean 4.34.1.
 -/
-import PCurvatureLinearODE.Linear
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import PCurvatureLinearODE.Linear
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.RingTheory.Localization.FractionRing
+
+@[expose] public section
 
 /-! The rational function representation used to certify regularity at
 the initial point can differ from the homogeneous linear presentation.
@@ -151,6 +155,3 @@ theorem linear_lam_litt_order_one_algebraic_ode_integrality
   exact linear_lam_litt_order_one_integrality hGK a f ha N hN
 
 end PCurvatureLinearODE.Transfer
-#print axioms PCurvatureLinearODE.Transfer.isSolutionOfLinearODE_of_algebraicODE
-#print axioms PCurvatureLinearODE.Transfer.linear_lam_litt_order_one_algebraic_ode_omega
-#print axioms PCurvatureLinearODE.Transfer.linear_lam_litt_order_one_algebraic_ode_integrality

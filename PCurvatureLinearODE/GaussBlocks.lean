@@ -2,11 +2,15 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.Blocks
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import PCurvatureLinearODE.Blocks
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-! The ordinary Gauss differential operator in characteristic p. -/
 noncomputable section
@@ -67,5 +71,3 @@ theorem exists_two_hypergeom_sols_mod_p {p : ℕ} [Fact p.Prime]
 
 end PCurvatureLinearODE
 
-#print axioms PCurvatureLinearODE.coeff_hypergeomOp
-#print axioms PCurvatureLinearODE.exists_two_hypergeom_sols_mod_p

@@ -6,8 +6,12 @@ proofs/wp-grothendieck-katz-p-curvature-conjecture.R1.H1.lean.
 Changes by Liuning Peng with OpenAI Codex for D02: replace the connection
 hypothesis by the actual numerator test and retain the rational witness.
 -/
-import PCurvatureLinearODE.HondaReduction
-import PCurvatureLinearODE.LocalLog
+module
+
+public import PCurvatureLinearODE.HondaReduction
+public import PCurvatureLinearODE.LocalLog
+
+@[expose] public section
 
 namespace PCurvatureLinearODE.Honda
 open Filter NumberField IsDedekindDomain Topology nonZeroDivisors
@@ -101,4 +105,3 @@ theorem power_log {K : Type} [Field K] [NumberField K]
   exact ⟨N, g, hNpos, hg_ne, hg_deriv⟩
 
 end PCurvatureLinearODE.Honda
-#print axioms PCurvatureLinearODE.Honda.power_log

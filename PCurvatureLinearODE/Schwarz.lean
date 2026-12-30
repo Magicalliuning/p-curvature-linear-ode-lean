@@ -2,9 +2,13 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.FiniteTests
-import PCurvatureLinearODE.GaussScalar
-import Mathlib.RingTheory.Coprime.Lemmas
+module
+
+public import PCurvatureLinearODE.FiniteTests
+public import PCurvatureLinearODE.GaussScalar
+public import Mathlib.RingTheory.Coprime.Lemmas
+
+@[expose] public section
 
 /-! The dihedral family and three individual Schwarz parameter triples. -/
 open Polynomial
@@ -84,8 +88,3 @@ theorem schwarz_icosahedral_algebraic (hSF : ScalarCriterion) :
   gauss_hypergeometric_interlacing_algebraic hSF 60 (-1) 11 30 icosahedral
 
 end PCurvatureLinearODE
-#print axioms PCurvatureLinearODE.dihedral_interlaces
-#print axioms PCurvatureLinearODE.schwarz_dihedral_algebraic
-#print axioms PCurvatureLinearODE.schwarz_tetrahedral_algebraic
-#print axioms PCurvatureLinearODE.schwarz_octahedral_algebraic
-#print axioms PCurvatureLinearODE.schwarz_icosahedral_algebraic

@@ -1,7 +1,11 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.HalfDescent
+module
+
+public import PCurvatureLinearODE.HalfDescent
+
+@[expose] public section
 
 /-!
 Power m turns the numerator 1 into m. In this last system the norm and
@@ -59,6 +63,3 @@ theorem P.algebraic (s : K) (hm : 0 < m) (h : P (X + C s) m 1 u v) :
   exact descend (alg_factor s hm (h.norm_eq hx)) hm (P.equal s hm (P.power hx h m))
 
 end D02Half
-#print axioms D02Half.alg_factor
-#print axioms D02Half.P.equal
-#print axioms D02Half.P.algebraic

@@ -1,7 +1,11 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.QuadraticPair
+module
+
+public import PCurvatureLinearODE.QuadraticPair
+
+@[expose] public section
 
 /-!
 Descent from the first component of a positive power. Its polynomial
@@ -54,6 +58,3 @@ theorem Pair.descend (ht : PowerSeries.derivative t = 2) (h : Pair t r u v)
   exact IsAlgebraic.of_aeval _ hd (mem_nonZeroDivisors_of_ne_zero (leadingCoeff_ne_zero.mpr hp)) ha
 
 end D02Quadratic
-#print axioms D02Quadratic.dickson_degree
-#print axioms D02Quadratic.dickson_eval
-#print axioms D02Quadratic.Pair.descend

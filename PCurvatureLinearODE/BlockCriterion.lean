@@ -2,7 +2,11 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.Blocks
+module
+
+public import PCurvatureLinearODE.Blocks
+
+@[expose] public section
 
 /-!
 A zero of P closes a block in P(n)c(n+1)=Q(n)c(n).
@@ -64,6 +68,3 @@ theorem polynomial_block_iff (hl : l ≤ r) (start : ∀ n, n+1 = l → P n = 0)
     exact ⟨y,hy,lo,fun j hj => hi j (by omega),he⟩
 
 end PCurvatureLinearODE
-#print axioms PCurvatureLinearODE.block_necessary
-#print axioms PCurvatureLinearODE.block_unique
-#print axioms PCurvatureLinearODE.polynomial_block_iff

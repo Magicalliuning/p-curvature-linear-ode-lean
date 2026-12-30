@@ -1,9 +1,13 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.KleinEquation
+module
+
+public import PCurvatureLinearODE.KleinEquation
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 /-!
 Algebraicity closure properties of the Gauss hypergeometric differential
@@ -800,13 +804,3 @@ theorem Cover.allHypergeomAlg (A : D02Klein.Cover) :
   exact hyR'.restrictScalars R
 
 end D02Gauss
-#print axioms D02Gauss.symm_ab
-#print axioms D02Gauss.reflect_one_sub
-#print axioms D02Gauss.gauge_zero
-#print axioms D02Gauss.gauge_one
-#print axioms D02Gauss.invert_x
-#print axioms D02Gauss.shift_int
-#print axioms D02Gauss.allHypergeomAlg_dihedral
-#print axioms D02Gauss.pullback_hypergeom
-#print axioms D02Gauss.pullback_R2
-#print axioms D02Gauss.Cover.allHypergeomAlg

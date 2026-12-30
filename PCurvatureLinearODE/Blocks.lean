@@ -2,8 +2,12 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Coeff
+module
+
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Algebra.Polynomial.Coeff
+
+@[expose] public section
 
 /-!
 Two-term recurrences for polynomial solutions.  An interval may be as short
@@ -103,6 +107,3 @@ theorem two_blocks (P Q : ℕ → K) (u w v : ℕ) (hu : u < w) (hv : w < v)
 
 end PCurvatureLinearODE
 
-#print axioms PCurvatureLinearODE.polynomial_block
-#print axioms PCurvatureLinearODE.wronskian_of_blocks
-#print axioms PCurvatureLinearODE.two_blocks

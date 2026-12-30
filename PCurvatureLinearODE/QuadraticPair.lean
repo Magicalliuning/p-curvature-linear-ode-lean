@@ -1,8 +1,12 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.AnyFieldRatio
-import Mathlib.RingTheory.Algebraic.Integral
+module
+
+public import PCurvatureLinearODE.AnyFieldRatio
+public import Mathlib.RingTheory.Algebraic.Integral
+
+@[expose] public section
 
 /-!
 An addition law for a quadratic differential system. Writing Δ=t²−1 and
@@ -79,7 +83,3 @@ theorem trace_recurrence (k : ℕ) :
   ring
 
 end D02Quadratic
-#print axioms D02Quadratic.Pair.mul
-#print axioms D02Quadratic.Pair.power
-#print axioms D02Quadratic.Pair.conserved
-#print axioms D02Quadratic.trace_recurrence

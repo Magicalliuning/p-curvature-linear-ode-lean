@@ -2,8 +2,12 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.System
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import PCurvatureLinearODE.System
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-!
 A rank-one transfer to rational logarithmic derivatives in finite
@@ -58,5 +62,3 @@ theorem log_ratio_mod_prime {p : ℕ} [Fact p.Prime]
   exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr (hflat 0 0 n)
 
 end PCurvatureLinearODE.Transfer
-#print axioms PCurvatureLinearODE.Transfer.log_ratio_of_vanishing
-#print axioms PCurvatureLinearODE.Transfer.log_ratio_mod_prime

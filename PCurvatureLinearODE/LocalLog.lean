@@ -2,8 +2,12 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.Logarithmic
-import Mathlib.NumberTheory.NumberField.Ideal.Basic
+module
+
+public import PCurvatureLinearODE.Logarithmic
+public import Mathlib.NumberTheory.NumberField.Ideal.Basic
+
+@[expose] public section
 
 /-! Converting the integer prime threshold into a cofinite set of
 prime ideals.  The nonzero leading coefficient and a single factorial
@@ -75,4 +79,3 @@ theorem cofinite_log_of_flat (Q : (𝓞 K)[X]) (A : Matrix (Fin 1) (Fin 1) (𝓞
   rw [hk,map_mul,map_natCast,hp0,zero_mul]
 
 end PCurvatureLinearODE.Transfer
-#print axioms PCurvatureLinearODE.Transfer.cofinite_log_of_flat

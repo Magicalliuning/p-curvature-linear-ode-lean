@@ -1,7 +1,11 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.KleinNormal
+module
+
+public import PCurvatureLinearODE.KleinNormal
+
+@[expose] public section
 
 /-! The derivative and potential identities for a three-point covering. -/
 namespace D02Klein
@@ -72,5 +76,3 @@ theorem pullback (D : Derivation ℤ F F) (hx : D x = L)
   linear_combination (p^2*L^2)*he + ((d : F)*n*p*y1)*h1 + (2*y)*h2
 
 end D02Klein
-#print axioms D02Klein.differential_identity
-#print axioms D02Klein.pullback

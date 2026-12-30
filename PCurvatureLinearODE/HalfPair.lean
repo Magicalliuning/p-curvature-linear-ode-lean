@@ -1,8 +1,12 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.QuadraticAlgebraic
-import PCurvatureLinearODE.EulerEigen
+module
+
+public import PCurvatureLinearODE.QuadraticAlgebraic
+public import PCurvatureLinearODE.EulerEigen
+
+@[expose] public section
 
 /-!
 A second quadratic addition law, for the hypergeometric parameters
@@ -64,7 +68,3 @@ theorem P.trace_eq (hx : derivative x = 1) (h : P x m m u v) :
   linear_combination h.1 - h.2
 
 end D02Half
-#print axioms D02Half.P.mul
-#print axioms D02Half.P.norm_eq
-#print axioms D02Half.P.trace_eq
-#print axioms D02Half.P.power

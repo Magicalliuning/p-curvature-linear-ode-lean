@@ -1,8 +1,12 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.QuadraticPair
-import PCurvatureLinearODE.EulerProof
+module
+
+public import PCurvatureLinearODE.QuadraticPair
+public import PCurvatureLinearODE.EulerProof
+
+@[expose] public section
 
 namespace D02Quadratic
 open PowerSeries D02Euler
@@ -41,4 +45,3 @@ theorem system_of_scalar {t y : K⟦X⟧} (a : ℤ) (b : ℕ) (hb : 1 ≤ b) (ha
   linear_combination he
 
 end D02Quadratic
-#print axioms D02Quadratic.system_of_scalar

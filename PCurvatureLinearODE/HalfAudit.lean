@@ -1,9 +1,13 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.HalfSolution
-import PCurvatureLinearODE.EulerProof
-import PCurvatureLinearODE.ChallengeAudit
+module
+
+public import PCurvatureLinearODE.HalfSolution
+public import PCurvatureLinearODE.EulerProof
+public import PCurvatureLinearODE.ChallengeAudit
+
+@[expose] public section
 
 /-!
 The archived declaration named schwarz_tetrahedral_algebraic has
@@ -57,5 +61,3 @@ theorem schwarz_tetrahedral_algebraic :
   simpa using half_difference_algebraic 6 (by decide)
 
 end D02Audit.Unconditional
-#print axioms D02Audit.Unconditional.half_difference_algebraic
-#print axioms D02Audit.Unconditional.schwarz_tetrahedral_algebraic

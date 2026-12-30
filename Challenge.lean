@@ -3,19 +3,23 @@ Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 Definitions restated from constantterm/gln 9924a353b78b and
 Copyright 2026 The Formal Conjectures Authors, FormalConjectures/LittProblems/1.lean.
 -/
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.Data.Nat.Prime.Defs
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.RingTheory.Algebraic.Defs
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.PowerSeries.Derivative
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.Data.Nat.Prime.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.RingTheory.Algebraic.Defs
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.PowerSeries.Derivative
+
+@[expose] public section
 
 /-!
 # Challenge Statements: p-Curvature Linear ODE Algebraicity, Linear Lam–Litt,

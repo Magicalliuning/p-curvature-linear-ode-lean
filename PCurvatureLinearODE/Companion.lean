@@ -5,8 +5,12 @@ The companion matrix definition and companion_solves are adapted from
 constantterm/gln, PCurvature/ReductionToIrreducible/SolutionsModuloPrime.lean
 at 9924a353b78b2920c20fdf585ae0e302d6206451 (Apache 2.0).
 -/
-import PCurvatureLinearODE.Omega
-import Mathlib.Data.Rat.Lemmas
+module
+
+public import PCurvatureLinearODE.Omega
+public import Mathlib.Data.Rat.Lemmas
+
+@[expose] public section
 
 /-!
 Pass from one scalar power series and from a fundamental family to two
@@ -87,6 +91,3 @@ theorem order_one_curvature (a : ℕ → ℤ[X]) (f : ℚ⟦X⟧) (hf : f ≠ 0)
 
 end PCurvatureLinearODE.Transfer
 
-#print axioms PCurvatureLinearODE.Transfer.scalar_singular
-#print axioms PCurvatureLinearODE.Transfer.scalar_full_rank
-#print axioms PCurvatureLinearODE.Transfer.order_one_curvature

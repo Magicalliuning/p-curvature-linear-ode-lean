@@ -2,8 +2,12 @@
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 The classical icosahedral binary forms are used in affine coordinates.
 -/
-import PCurvatureLinearODE.KleinCover
+module
+
+public import PCurvatureLinearODE.KleinCover
 import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 noncomputable section
 namespace D02Klein
@@ -54,4 +58,3 @@ def icosa : Cover where
     <;> ring
 
 end D02Klein
-#print axioms D02Klein.icosa

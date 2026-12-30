@@ -5,10 +5,14 @@ PCurvature/ReductionToIrreducible/SolutionsModuloPrime.lean and
 PCurvature/EquivalentForms/Variants.lean.
 Local namespace and imports, with the integer curvature step separated.
 -/
-import PCurvatureLinearODE.System
-import PCurvatureLinearODE.GaussScalar
-import Mathlib.Algebra.Polynomial.Expand
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
+
+public import PCurvatureLinearODE.System
+public import PCurvatureLinearODE.GaussScalar
+public import Mathlib.Algebra.Polynomial.Expand
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+
+@[expose] public section
 
 namespace PCurvatureLinearODE.Transfer
 open Polynomial Matrix
@@ -19,7 +23,7 @@ variable {R k ι : Type*} [CommRing R] [CommRing k] [IsDomain k] [Fintype ι] [D
 theorem higher_eq_zero (hp : 0 < p) (f : R →+* k) {q : R[X]} {A : Matrix ι ι R[X]} {Y : Matrix ι ι k[X]} (hd : Y.det ≠ 0)
     (hY : q.map f • Y.map derivative = A.map (Polynomial.map f) * Y) (i j : ι) (n : ℕ) : f ((higher q A p i j).coeff n) = 0 := by
   have h : q.map f ^ p • Y.map derivative^[p] = higher (q.map f) (A.map (Polynomial.map f)) p * Y :=
-    higher_solves (.id k[X]) derivative.toAddMonoidHom (derivative' (R := k)).leibniz (fun _ => rfl) hY p
+    higher_solves (.id k[X]) derivative.toAddMonoidHom (fun a b => by simp [derivative_mul, add_comm, mul_comm]) (fun _ => rfl) hY p
   have h0 : Y.map derivative^[p] = 0 := Matrix.ext fun i j => by
     rw [map_apply, iterate_derivative_eq_factorial_smul_sum, nsmul_eq_mul, (CharP.cast_eq_zero_iff k[X] p _).2 (Nat.dvd_factorial hp le_rfl), zero_mul, Matrix.zero_apply]
   replace h := congrArg (· * Y.adjugate) h
@@ -74,5 +78,3 @@ theorem scalar_of_system (hGK : SystemCriterion) : ScalarCriterion := by
   exact scalar_modular_curvature a p hp z hw hz
 
 end PCurvatureLinearODE.Transfer
-#print axioms PCurvatureLinearODE.Transfer.scalar_modular_curvature
-#print axioms PCurvatureLinearODE.Transfer.scalar_of_system

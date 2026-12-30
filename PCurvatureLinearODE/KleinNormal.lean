@@ -1,10 +1,14 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import Mathlib.RingTheory.Derivation.Basic
-import Mathlib.RingTheory.Algebraic.Integral
+module
+
+public import Mathlib.RingTheory.Derivation.Basic
+public import Mathlib.RingTheory.Algebraic.Integral
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 A differential field criterion for the normal equation obtained by a
@@ -65,5 +69,3 @@ theorem normal_algebraic (D : Derivation ℤ F F) (hc : ∀ z, D z = 0 → IsAlg
   exact IsAlgebraic.of_mul (mem_nonZeroDivisors_of_ne_zero (mul_ne_zero hdn hp)) (hda.mul ha) hy
 
 end D02Klein
-#print axioms D02Klein.log_power
-#print axioms D02Klein.normal_algebraic

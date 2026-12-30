@@ -1,12 +1,16 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.SO3Finite
-import PCurvatureLinearODE.Interlacing
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+module
+
+public import PCurvatureLinearODE.SO3Finite
+public import PCurvatureLinearODE.Interlacing
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+
+@[expose] public section
 
 /-!
 Levelt companion matrices, positive-definite Hermitian conjugation for
@@ -1106,4 +1110,3 @@ theorem interlacing_dichotomy {D : ℕ} {A B C : ℤ}
         exact ⟨m, hm1, hm5, hdvd_ABC m hgm⟩
 
 end D02Interlace
-#print axioms D02Interlace.interlacing_dichotomy

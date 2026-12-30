@@ -7,10 +7,14 @@ commit 9924a353b78b2920c20fdf585ae0e302d6206451 (Apache-2.0).
 The integer specialization follows the base change in that repository's
 PCurvature/EquivalentForms/Variants.lean.
 -/
-import PCurvatureLinearODE.Companion
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.RingTheory.Algebraic.Basic
+module
+
+public import PCurvatureLinearODE.Companion
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.RingTheory.Algebraic.Basic
+
+@[expose] public section
 
 /-! The algebraicity results have an explicit system criterion as input.
 The passage to the ring of integers does not need this input. -/
@@ -80,6 +84,3 @@ theorem integer_scalar (hGK : SystemCriterion) (a : ℕ → ℤ[X]) (ha : a r �
     PowerSeries.derivative hy
 
 end PCurvatureLinearODE.Transfer
-#print axioms PCurvatureLinearODE.Transfer.zeroCurvature_of_omegaIntegral_system
-#print axioms PCurvatureLinearODE.Transfer.integer_system
-#print axioms PCurvatureLinearODE.Transfer.integer_scalar

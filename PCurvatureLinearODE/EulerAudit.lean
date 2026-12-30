@@ -1,8 +1,12 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.ChallengeAudit
-import PCurvatureLinearODE.EulerProof
+module
+
+public import PCurvatureLinearODE.ChallengeAudit
+public import PCurvatureLinearODE.EulerProof
+
+@[expose] public section
 
 namespace D02Audit.PCurvatureLinearODE
 open Polynomial
@@ -38,4 +42,3 @@ theorem fuchsian_euler_algebraic
 
 end D02Audit.Unconditional
 
-#print axioms D02Audit.Unconditional.fuchsian_euler_algebraic

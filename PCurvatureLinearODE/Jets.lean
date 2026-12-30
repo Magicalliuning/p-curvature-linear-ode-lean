@@ -2,9 +2,13 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.NumberTheory.Padics.PadicNorm
-import Mathlib.RingTheory.PowerSeries.Derivative
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import Mathlib.NumberTheory.Padics.PadicNorm
+public import Mathlib.RingTheory.PowerSeries.Derivative
+public import Mathlib.Data.Nat.Choose.Basic
+
+@[expose] public section
 
 /-!
 Finite-jet divisibility. No embedding of the whole rational power series
@@ -92,6 +96,3 @@ theorem cancel (hprod : Small p (N + m) (f * g)) (hg : Bounded p (N + m) g)
 
 end PCurvatureLinearODE.Jets
 
-#print axioms PCurvatureLinearODE.Jets.of_coprime
-#print axioms PCurvatureLinearODE.Jets.Bounded.derivative_p
-#print axioms PCurvatureLinearODE.Jets.cancel

@@ -3,8 +3,12 @@ Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 The rank-one arithmetic input is adapted from Cameron-Lyons.
 Original predicates from The Formal Conjectures Authors.
 -/
-import PCurvatureLinearODE.RankOne
-import PCurvatureLinearODE.ChallengeAudit
+module
+
+public import PCurvatureLinearODE.RankOne
+public import PCurvatureLinearODE.ChallengeAudit
+
+@[expose] public section
 
 /-! Four original D02 first-order statements, deleting only the
 Grothendieck criterion argument. No import of the gln Main module. -/
@@ -39,7 +43,3 @@ theorem linear_lam_litt_order_one_algebraic_ode_integrality
     IsAlgebraic (Polynomial ℚ) f := rank_one_localized hODE hlin N hN
 
 end D02Audit.Unconditional
-#print axioms D02Audit.Unconditional.linear_lam_litt_order_one_omega
-#print axioms D02Audit.Unconditional.linear_lam_litt_order_one_integrality
-#print axioms D02Audit.Unconditional.linear_lam_litt_order_one_algebraic_ode_omega
-#print axioms D02Audit.Unconditional.linear_lam_litt_order_one_algebraic_ode_integrality

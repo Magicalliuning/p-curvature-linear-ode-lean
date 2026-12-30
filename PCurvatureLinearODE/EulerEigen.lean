@@ -1,8 +1,12 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.AnyFieldRatio
-import PCurvatureLinearODE.Euler
+module
+
+public import PCurvatureLinearODE.AnyFieldRatio
+public import PCurvatureLinearODE.Euler
+
+@[expose] public section
 
 /-! Solve an Euler factor over an arbitrary characteristic-zero field,
 including at a singular center. The rational logarithmic derivative
@@ -46,4 +50,3 @@ theorem euler_eigen_algebraic {b a : ℤ} (hb : b ≠ 0) (t : K) {f : K⟦X⟧}
     (C (b : K) * (X - C t)^m) * power_shift t n
 
 end D02Euler
-#print axioms D02Euler.euler_eigen_algebraic

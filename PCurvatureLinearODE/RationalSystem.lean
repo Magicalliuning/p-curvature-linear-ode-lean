@@ -2,8 +2,12 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.Clearing
-import PCurvatureLinearODE.System
+module
+
+public import PCurvatureLinearODE.Clearing
+public import PCurvatureLinearODE.System
+
+@[expose] public section
 
 noncomputable section
 namespace PCurvatureLinearODE.Transfer
@@ -50,4 +54,3 @@ theorem linear_lam_litt_full_rank_system_omega (hGK : SystemCriterion) {r : ℕ}
   simp only [lift _ _ hq', fun l => lift _ _ (hB i l), mul_assoc, ← Finset.mul_sum, hy]
 
 end PCurvatureLinearODE.Transfer
-#print axioms PCurvatureLinearODE.Transfer.linear_lam_litt_full_rank_system_omega

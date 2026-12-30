@@ -1,7 +1,11 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.KleinCover
+module
+
+public import PCurvatureLinearODE.KleinCover
+
+@[expose] public section
 
 namespace D02Klein
 open Polynomial
@@ -61,4 +65,3 @@ theorem Cover.coordinate (A : Cover) (D : Derivation ℤ F F) {x t : F}
   linear_combination (L*p*q+(x-1)*r)*hs + (x-1)^2*hj + (1-x)*h
 
 end D02Klein
-#print axioms D02Klein.Cover.coordinate

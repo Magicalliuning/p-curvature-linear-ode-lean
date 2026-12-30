@@ -8,8 +8,12 @@ D02 modifications by Liuning Peng with OpenAI Codex: selective imports,
 Lean 4.34.1 port, module and namespace changes, and exposed helper lemmas.
 These arithmetic results are credited to the original proof.
 -/
-import PCurvatureLinearODE.HondaRationality
-import PCurvatureLinearODE.HondaFractions
+module
+
+public import PCurvatureLinearODE.HondaRationality
+public import PCurvatureLinearODE.HondaFractions
+
+@[expose] public section
 
 namespace PCurvatureLinearODE.Honda
 open Filter NumberField IsDedekindDomain Topology nonZeroDivisors
@@ -760,7 +764,3 @@ lemma exists_reduced_integral_pair {K : Type} [Field K] [NumberField K]
 
 
 end PCurvatureLinearODE.Honda
-#print axioms PCurvatureLinearODE.Honda.natDegree_lt_of_logDeriv
-#print axioms PCurvatureLinearODE.Honda.squarefree_of_goodLog
-#print axioms PCurvatureLinearODE.Honda.residue_rat_of_goodLog
-#print axioms PCurvatureLinearODE.Honda.exists_reduced_integral_pair

@@ -8,11 +8,15 @@ D02 modifications by Liuning Peng with OpenAI Codex: selective imports,
 Lean 4.34.1 port, module and namespace changes, and exposed helper lemmas.
 These arithmetic results are credited to the original proof.
 -/
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
+module
+
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.NumberTheory.NumberField.Ideal.Asymptotics
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 namespace PCurvatureLinearODE.Honda
 open Filter NumberField IsDedekindDomain Topology nonZeroDivisors
@@ -423,4 +427,3 @@ lemma partial_fraction_logDeriv {K : Type} [Field K] [CharZero K]
 
 
 end PCurvatureLinearODE.Honda
-#print axioms PCurvatureLinearODE.Honda.partial_fraction_logDeriv

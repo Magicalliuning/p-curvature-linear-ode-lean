@@ -2,8 +2,12 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.RHS
+module
+
+public import PCurvatureLinearODE.RHS
 import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /-!
 Single-solution polynomiality for all constant-coefficient homogeneous
@@ -110,6 +114,3 @@ theorem trunc_conclusions {r : ℕ} {f : ℚ⟦X⟧} (h : f = (trunc r f : ℚ[X
       exact zero_mem _
 
 end PCurvatureLinearODE.Transfer
-#print axioms PCurvatureLinearODE.Transfer.constant_coeff_vanish
-#print axioms PCurvatureLinearODE.Transfer.trunc_of_derivative_zero
-#print axioms PCurvatureLinearODE.Transfer.trunc_conclusions

@@ -2,8 +2,12 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.Logarithmic
-import Mathlib.RingTheory.PowerSeries.Order
+module
+
+public import PCurvatureLinearODE.Logarithmic
+public import Mathlib.RingTheory.PowerSeries.Order
+
+@[expose] public section
 
 /-!
 A rational logarithmic derivative witness for a positive multiple of
@@ -104,6 +108,3 @@ theorem algebraic_of_log_ratio {u : ℚ⟦X⟧} {P Q : ℚ[X]} {N : ℕ}
   exact algebraic_of_power_ratio (A := Polynomial.C c * A) hN hB (by simpa using hc)
 
 end PCurvatureLinearODE.Transfer
-#print axioms PCurvatureLinearODE.Transfer.proportional_of_wronskian
-#print axioms PCurvatureLinearODE.Transfer.algebraic_of_power_ratio
-#print axioms PCurvatureLinearODE.Transfer.algebraic_of_log_ratio

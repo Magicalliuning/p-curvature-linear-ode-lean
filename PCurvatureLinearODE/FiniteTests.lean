@@ -2,7 +2,11 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.Interlacing
+module
+
+public import PCurvatureLinearODE.Interlacing
+
+@[expose] public section
 
 /-! A finite test for the residue condition. -/
 namespace PCurvatureLinearODE
@@ -33,7 +37,3 @@ theorem icosahedral : HypergeomInterlaces 60 (-1) 11 30 :=
 
 end PCurvatureLinearODE
 
-#print axioms PCurvatureLinearODE.finite_test
-#print axioms PCurvatureLinearODE.tetrahedral
-#print axioms PCurvatureLinearODE.octahedral
-#print axioms PCurvatureLinearODE.icosahedral

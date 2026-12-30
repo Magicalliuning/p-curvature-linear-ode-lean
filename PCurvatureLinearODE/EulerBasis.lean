@@ -2,8 +2,12 @@
 Copyright 2026 Liuning Peng
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PCurvatureLinearODE.Euler
+module
+
+public import PCurvatureLinearODE.Euler
 import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 noncomputable section
 open Polynomial Matrix
@@ -111,6 +115,3 @@ theorem fuchsian_euler_algebraic (hSF : ScalarCriterion)
     ⟨p₀, fun p hge hp => let ⟨y, hdet, hsol⟩ := hp₀ p hge hp; ⟨y, Or.inr hdet, hsol⟩⟩
 
 end PCurvatureLinearODE
-#print axioms PCurvatureLinearODE.powers_wronskian
-#print axioms PCurvatureLinearODE.fuchsian_euler_mod_p_basis
-#print axioms PCurvatureLinearODE.fuchsian_euler_algebraic

@@ -1,7 +1,11 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
-import PCurvatureLinearODE.QuadraticDescent
+module
+
+public import PCurvatureLinearODE.QuadraticDescent
+
+@[expose] public section
 
 /-!
 Cancellation of an integral frequency by an explicitly constructed unit
@@ -85,6 +89,3 @@ theorem Pair.rational (ht : derivative t = 2) (ha : IsAlgebraic K[X] t)
   exact Pair.descend ht h hb (Pair.cancel ht hh hp hn hw)
 
 end D02Quadratic
-#print axioms D02Quadratic.Pair.cancel
-#print axioms D02Quadratic.integer_witness
-#print axioms D02Quadratic.Pair.rational
