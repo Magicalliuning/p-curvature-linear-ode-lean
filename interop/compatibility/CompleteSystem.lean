@@ -1,6 +1,8 @@
 /-
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 -/
+module
+
 import compatibility.OneColumn
 import PCurvature.EquivalentForms.Eisenstein
 

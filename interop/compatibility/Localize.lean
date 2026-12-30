@@ -3,6 +3,8 @@ Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 Applies the Eisenstein theorem of constantterm/gln to the localization
 predicate of The Formal Conjectures Authors.
 -/
+module
+
 import PCurvature.EquivalentForms.Eisenstein
 import PCurvatureLinearODE.Linear
 

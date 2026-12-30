@@ -3,6 +3,8 @@ Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 Uses the flatness equivalence from constantterm/gln, commit
 9924a353b78b2920c20fdf585ae0e302d6206451.
 -/
+module
+
 import compatibility.Upstream
 import PCurvature.Basic.ZeroCurvature
 

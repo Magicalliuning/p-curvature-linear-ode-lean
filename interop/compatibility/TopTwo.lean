@@ -3,6 +3,8 @@ Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 The abelian integral input is from constantterm/gln. The rank-one
 arithmetic input is adapted from Cameron-Lyons as documented in NOTICE.
 -/
+module
+
 import compatibility.Almost
 import PCurvature.AbelianIntegrals.Main
 import PCurvatureLinearODE.RankOne

@@ -2,6 +2,8 @@
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 Uses the algebraic basis transfer of constantterm/gln 9924a353b78b.
 -/
+module
+
 import compatibility.ScalarCompletion
 import PCurvature.ReductionToIrreducible.AlgebraicBasis
 

@@ -4,6 +4,8 @@ The two determinant differentiation lemmas are adapted from
 constantterm/gln PCurvature/Units/OperatorAction/CharacteristicPolynomial.lean
 at 9924a353b78b2920c20fdf585ae0e302d6206451.
 -/
+module
+
 import PCurvatureLinearODE.RankOne
 import PCurvatureLinearODE.JetMatrix
 import Mathlib.LinearAlgebra.Matrix.Trace

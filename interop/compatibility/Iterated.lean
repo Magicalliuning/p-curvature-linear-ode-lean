@@ -3,6 +3,8 @@ Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 Uses the abelian integral theorem of constantterm/gln through Primitive,
 and the first-order proof using arithmetic input from Cameron-Lyons.
 -/
+module
+
 import compatibility.Primitive
 import PCurvatureLinearODE.RankOne
 

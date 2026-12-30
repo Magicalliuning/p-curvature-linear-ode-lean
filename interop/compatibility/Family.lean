@@ -4,6 +4,8 @@ The original D02 statements use the predicates of The Formal Conjectures
 Authors and constantterm/gln. This file keeps the archived quantifiers and
 removes the explicit criterion parameter from each of the 14 conclusions.
 -/
+module
+
 import compatibility.Upstream
 import PCurvatureLinearODE.ChallengeAudit
 

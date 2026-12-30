@@ -2,6 +2,8 @@
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 The separable witness and algebraic subring are from constantterm/gln.
 -/
+module
+
 import compatibility.CompleteSystem
 import PCurvatureLinearODE.Clearing
 import PCurvatureLinearODE.Rational

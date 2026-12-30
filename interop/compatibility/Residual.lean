@@ -4,6 +4,8 @@ Predicates from The Formal Conjectures Authors. The proof uses the
 integral criterion of constantterm/gln and the arithmetic input credited
 to Cameron-Lyons in NOTICE.
 -/
+module
+
 import compatibility.ConstantRelations
 import compatibility.Localize
 import compatibility.Primitive

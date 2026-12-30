@@ -3,6 +3,8 @@ Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 The transfer uses the algebraic and almost-integral subrings, Leibniz
 rule and integration theorem of constantterm/gln at 9924a353b78b.
 -/
+module
+
 import compatibility.Determinant
 import compatibility.Almost
 import PCurvature.ReductionToIrreducible.StableProjector

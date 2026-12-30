@@ -3,6 +3,8 @@ Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 Uses the reduction to irreducible tame systems from constantterm/gln,
 commit 9924a353b78b2920c20fdf585ae0e302d6206451.
 -/
+module
+
 import PCurvature.ReductionToIrreducible.Main
 import compatibility.Family
 

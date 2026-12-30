@@ -3,6 +3,8 @@ Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 Checks both routes against the original scalar theorem declaration
 of constantterm/gln 9924a353b78b.
 -/
+module
+
 import PCurvature.EquivalentForms.Variants
 import compatibility.Family
 

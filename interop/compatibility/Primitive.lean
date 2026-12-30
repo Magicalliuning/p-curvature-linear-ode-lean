@@ -8,6 +8,8 @@ The specialization to a finitely generated subalgebra is motivated by
 the step LamLitt.lam_litt.variants.integrality_implies_algebraicity.R2.H2.R1.H2
 of lefttosolve2/open-math-agents.
 -/
+module
+
 import PCurvature.AbelianIntegrals.Main
 import Mathlib.RingTheory.Adjoin.FG
 import Mathlib.Data.Nat.Factorization.Basic

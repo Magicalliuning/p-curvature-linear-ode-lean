@@ -2,6 +2,8 @@
 Copyright 2026 Liuning Peng. Apache-2.0, see LICENSE.
 Predicates adapted from The Formal Conjectures Authors.
 -/
+module
+
 import compatibility.Independent
 import PCurvatureLinearODE.RegularOperator
 

@@ -2,6 +2,8 @@
 Copyright 2026 Liuning Peng. Released under Apache 2.0, see LICENSE.
 Uses the regularity predicate of The Formal Conjectures Authors.
 -/
+module
+
 import PCurvatureLinearODE.RHS
 import Mathlib.Algebra.MvPolynomial.PDeriv
 /-!
